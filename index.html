@@ -41,12 +41,22 @@ document.getElementById("spin").onclick = function() {
     const a = symbols[Math.floor(Math.random() * symbols.length)];
     const b = symbols[Math.floor(Math.random() * symbols.length)];
     const c = symbols[Math.floor(Math.random() * symbols.length)];
-    if (a === b && b ===c) document.getElementById("message").textContent = "Голяма печалба: +100";
-    else if (a === b || b === c || a === c) document.getElementById("message").textContent = "Печалба: +20";
-    else document.getElementById("message").textContent = "";    
-    document.getElementById("reels").textContent = a + " " + b + " " + c;
-    if (a === b && b === c) balance += 100;
-    else if (a === b || b === c || a === c) balance += 20;
+    const d = symbols[Math.floor(Math.random() * symbols.length)];
+    const e = symbols[Math.floor(Math.random() * symbols.length)];
+    const result = [a,b,c,d,e];
+        document.getElementById("reels").textContent = result.join(" ");
+    let best = 0;
+    for (const s of symbols) {
+        const n = result.filter(x => x === s).length;
+        if (n>best) best = n;
+    }
+    let win = 0;
+        if (best === 5) win = 500;
+        else if (best === 4) win = 100;
+        else if (best === 3) win = 30;
+        else if (best === 2) win = 5;
+        balance += win;
+        document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
     document.getElementById("balance").textContent = balance;
     }, 1100);
 };

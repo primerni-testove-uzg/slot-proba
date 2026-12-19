@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Слот машина</title>
+<style>
+body { background:#1e1e2e; color:white; text-align:center; font-family:Arial; }
+#reels { font-size:80px; background:#313244; padding:30px; margin:30px; border-radius:20px; }
+button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; }
+</style>
+</head>
+<body>
+<h1>Слот машина</h1>
+<div id="reels">🍒 🍋 🍇</div>
+<p>Баланс:<span id="balance">100</span></p>
+<button id="spin">Завърти</button>
+<script>
+
+const symbols = ["🍒", "🍋", "🍇", "🔔", "⭐", "💎"];
+let balance = 100;
+
+document.getElementById("spin").onclick = function() {
+    if (balance < 10) return;
+    balance -= 10;
+
+        let count = 0;
+    const timer = setInterval(function() {
+        document.getElementById("reels").textContent =
+            symbols[Math.floor(Math.random() * symbols.length)] + " " +
+            symbols[Math.floor(Math.random() * symbols.length)] + " " +
+            symbols[Math.floor(Math.random() * symbols.length)];
+        count++;
+        if (count >= 10) clearInterval(timer);
+    }, 100);
+
+    setTimeout(function(){
+        
+   
+
+    const a = symbols[Math.floor(Math.random() * symbols.length)];
+    const b = symbols[Math.floor(Math.random() * symbols.length)];
+    const c = symbols[Math.floor(Math.random() * symbols.length)];
+    document.getElementById("reels").textContent = a + " " + b + " " + c;
+    if (a === b && b === c) balance += 100;
+    else if (a === b || b === c || a === c) balance += 20;
+    document.getElementById("balance").textContent = balance;
+    }, 1100);
+};
+
+</script>
+</body>
+</html>

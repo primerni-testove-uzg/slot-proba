@@ -76,6 +76,7 @@ document.getElementById("spin").onclick = function() {
         else if (n === 3) win += 30;
         else if (n === 2) win += 5;
     }
+        win = win * bet/ 10;
         balance += win;
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
     document.getElementById("balance").textContent = balance;

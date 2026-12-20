@@ -40,6 +40,7 @@ function randomRow() {
 
 document.getElementById("spin").onclick = function() {
     if (balance < 10) return;
+    
     const bet = Number(document.getElementById("bet").value);
     if (balance < bet) return;
     balance -= bet;

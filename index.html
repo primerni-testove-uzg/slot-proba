@@ -11,14 +11,26 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 </head>
 <body>
 <h1>Слот машина</h1>
-<div id="reels">🍒 🍋 🍇 💎 🍒</div>
+<div id="reels">
+<div>🍒 🍋 🍇 💎 🍒 🍀</div>
+<div>🍒 🍋 🍇 💎 🍒 🍀</div>
+<div>🍒 🍋 🍇 💎 🍒 🍀</div>
+</div>
 <p>Баланс:<span id="balance">100</span></p>
 <p id="message"></p>    
 <button id="spin">Завърти</button>
 <script>
 
-const symbols = ["🍒", "🍋", "🍇", "🔔", "⭐", "💎"];
+const symbols = ["🍒", "🍋", "🍇", "🔔", "⭐", "💎","🍀"];
 let balance = 100;
+
+function randomRow() {
+    const row = [];
+    for (let i = 0; i < 5; i ++) {
+        row.push(symbols[Math.floor(Math.random() * symbols.length)]);
+    }
+    return row;
+}
 
 document.getElementById("spin").onclick = function() {
     if (balance < 10) return;
@@ -26,37 +38,35 @@ document.getElementById("spin").onclick = function() {
 
         let count = 0;
     const timer = setInterval(function() {
-        document.getElementById("reels").textContent =
-            symbols[Math.floor(Math.random() * symbols.length)] + " " +
-            symbols[Math.floor(Math.random() * symbols.length)] + " " +
-            symbols[Math.floor(Math.random() * symbols.length)] + " " +
-            symbols[Math.floor(Math.random() * symbols.length)] + " " +
-            symbols[Math.floor(Math.random() * symbols.length)];
+        document.getElementById("reels").innerHTML =
+        randomRow().join(" ") +"<br>"+
+        randomRow().join(" ") +"<br>"+
+        randomRow().join(" ");
         count++;
         if (count >= 10) clearInterval(timer);
     }, 100);
 
     setTimeout(function(){
         
-   
+    const rows=[randomRow(), randomRow(),randomRow()];
+    document.getElementById("reels").innerHTML = 
+        rows[0].join(" ") + "<br>"+   
+        rows[1].join(" ") + "<br>"+
+        rows[2].join(" ");
 
-    const a = symbols[Math.floor(Math.random() * symbols.length)];
-    const b = symbols[Math.floor(Math.random() * symbols.length)];
-    const c = symbols[Math.floor(Math.random() * symbols.length)];
-    const d = symbols[Math.floor(Math.random() * symbols.length)];
-    const e = symbols[Math.floor(Math.random() * symbols.length)];
-    const result = [a,b,c,d,e];
-        document.getElementById("reels").textContent = result.join(" ");
-    let best = 0;
-    for (const s of symbols) {
-        const n = result.filter(x => x === s).length;
-        if (n>best) best = n;
-    }
+        
+
     let win = 0;
-        if (best === 5) win = 500;
-        else if (best === 4) win = 100;
-        else if (best === 3) win = 30;
-        else if (best === 2) win = 5;
+    for (const row of rows) {
+        let n = 1;
+        while (n < 5 && row [n]===row[0]) n++;
+        
+    
+        if (n === 5) win = 500;
+        else if (n === 4) win += 100;
+        else if (n === 3) win += 30;
+        else if (n === 2) win += 5;
+    }
         balance += win;
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
     document.getElementById("balance").textContent = balance;

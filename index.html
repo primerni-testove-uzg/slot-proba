@@ -23,7 +23,8 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <option>10</option>
 <option>20</option>
 <option>50</option>
-</select>        
+</select>    
+</p>   
 <button id="spin">Завърти</button>
 <script>
 
@@ -40,7 +41,6 @@ function randomRow() {
 
 document.getElementById("spin").onclick = function() {
     if (balance < 10) return;
-    
     const bet = Number(document.getElementById("bet").value);
     if (balance < bet) return;
     balance -= bet;

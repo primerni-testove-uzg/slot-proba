@@ -40,7 +40,9 @@ function randomRow() {
 
 document.getElementById("spin").onclick = function() {
     if (balance < 10) return;
-    balance -= 10;
+    const bet = Number(document.getElementById("bet").value);
+    if (balance < bet) return;
+    balance -= bet;
 
         let count = 0;
     const timer = setInterval(function() {

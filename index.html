@@ -132,7 +132,7 @@ document.getElementById("spin").onclick = function() {
         while (n < 5 && row [n]===row[0]) n++;
         
     
-        if (n === 5) win = 500;
+        if (n === 5) win += 500;
         else if (n === 4) win += 100;
         else if (n === 3) win += 30;
         else if (n === 2) win += 5;

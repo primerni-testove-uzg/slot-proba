@@ -87,7 +87,10 @@ document.getElementById("spin").onclick = function() {
           row[col] = symbols[Math.floor(Math.random()*symbols.length)];  
         }
       }  
-    }    
+    }   
+       for (let col = 0; col < 5; col++){
+        let seen=false;
+       } 
        for (const col of [0,2,4]) {
          let seen = false;
          for (const row of rows) {
@@ -132,10 +135,16 @@ document.getElementById("spin").onclick = function() {
         while (n < 5 && row [n]===row[0]) n++;
         
     
-        if (n === 5) win += 500;
-        else if (n === 4) win += 100;
-        else if (n === 3) win += 30;
-        else if (n === 2) win += 5;
+        if  (row[0] === "⭐") {
+          if (n === 5) win += 1000;
+          else if (n === 4) win += 150; 
+          else if (n === 3) win+=50;
+          else if (n === 2) win += 30;
+        } else {
+          if (n === 5) win += 500;
+          else if (n === 4) win += 100;
+          else if (n === 3) win +=30; 
+        }
     }
         win = win * bet/ 10;
         balance += win;

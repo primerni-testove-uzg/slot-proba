@@ -88,6 +88,20 @@ document.getElementById("spin").onclick = function() {
         }
       }  
     }    
+       for (const col of [0,2,4]) {
+         let seen = false;
+         for (const row of rows) {
+           if (row[col] === "🍀") {
+             if (seen) {
+               while (row[col] === "🍀") {
+                 row[col] = symbols[Math.floor(Math.random() * symbols.length)];
+               }
+             } else {
+               seen = true; 
+             }
+           }
+         }
+       }
 
     document.getElementById("reels").innerHTML = 
         rows[0].join(" ") + "<br>"+   
@@ -101,13 +115,17 @@ document.getElementById("spin").onclick = function() {
         if (s === "🍀") clovers++;
       }  
     } 
-    if (clovers >= 3 && paidSpin) freeSpins +=10;
+    if (clovers >= 3 ) freeSpins +=10;
     document.getElementById("free").textContent = freeSpins;  
 
-        
+    const lines = [
+      rows[0], rows[1], rows[2],
+      [rows[0][0], rows[1][1], rows[2][2], rows[1][3], rows[0][4]],
+      [rows[2][0], rows[1][1], rows[0][2], rows[1][3], rows[2][4]]
+    ];   
 
     let win = 0;
-    for (const row of rows) {
+    for (const row of lines) {
         let n = 1;
         while (n < 5 && row [n]===row[0]) n++;
         

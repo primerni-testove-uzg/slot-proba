@@ -28,12 +28,12 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <button id="spin">Завърти</button>
 <button onclick="togglePay()">Печалби</button>
 <div id="paytable" style="display:none">
-<p>🍒🍒🍒 = 10 · 🍒🍒🍒🍒 = 25 · 🍒×5 = 75</p>
-<p>🍋×3 = 10 · 🍋×4 = 30 · 🍋×5 = 100</p>
-<p>🔔×3 = 15 · 🔔×4 = 50 · 🔔×5 = 150</p>
-<p>💎×3 = 25 · 💎×4 = 75 · 💎×5 = 250</p>
-<p>7️⃣×3 = 35 · 7️⃣×4 = 90 · 7️⃣×5 = 350</p>
-<p>⭐⭐ = 5 · ⭐×3 = 50 · ⭐×4 = 200 · ⭐×5 = 1000</p>
+<p>🍒🍒🍒 = 5 · 🍒🍒🍒🍒 = 10 · 🍒×5 = 25</p>
+<p>🍋×3 = 5 · 🍋×4 = 10 · 🍋×5 = 30</p>
+<p>🔔×3 = 10 · 🔔×4 = 20 · 🔔×5 = 50</p>
+<p>💎×3 = 10 · 💎×4 = 30 · 💎×5 = 100</p>
+<p>7️⃣×3 = 15 · 7️⃣×4 = 50 · 7️⃣×5 = 200</p>
+<p>⭐⭐ = 5 · ⭐×3 = 25 · ⭐×4 = 100 · ⭐×5 = 1000</p>
 <p>🍀🍀🍀 = 10 безплатни завъртания</p>
 <p>Печалбите са за залог 1 на линия, 7 линии</p>
 </div><label><input type="checkbox" id="auto"> Autoplay</label>
@@ -52,12 +52,12 @@ const symbols = ["🍒","🍒","🍒","🍒","🍒","🍒",
                  "🍀","🍀"];
 
 const pays = {
-  "🍒": {3:10, 4:25, 5:75},
-  "🍋": {3:10, 4:30, 5:100},
-  "🔔": {3:15, 4:50, 5:150},
-  "💎": {3:25, 4:75, 5:250},
-  "7️⃣": {3:35, 4:90, 5:350},
-  "⭐": {2:5, 3:50, 4:200, 5:1000}
+  "🍒": {3:5, 4:10, 5:25},
+  "🍋": {3:5, 4:10, 5:30},
+  "🔔": {3:10, 4:20, 5:50},
+  "💎": {3:10, 4:30, 5:100},
+  "7️⃣": {3:15, 4:50, 5:200},
+  "⭐": {2:5, 3:25, 4:100, 5:1000}
 };
 
 let balance = 1000;
@@ -96,7 +96,10 @@ document.getElementById("spin").onclick = function() {
     const bet = Number(document.getElementById("bet").value);
     const totalBet = bet * 7;
     const paidSpin = freeSpins ===0;
-    if (freeSpins > 0) {
+    const wasFree = freeSpins > 0;
+
+
+    if (wasFree) {
         freeSpins--;
         document.getElementById("free").textContent = freeSpins;
     }   else {
@@ -172,10 +175,13 @@ document.getElementById("reels").innerHTML = rows.map(row =>
       let win = 0;
     for (const cells of lineCells) {
       const row = cells.map(([r, c]) => rows[r][c]);
-      let n = 1;
-      while (n < 5 && row[n] === row[0]) n++;
-      win += pays[row[0]]?.[n] || 0;
-          if (n >= 3 || (row[0] === "⭐" && n === 2)) {
+      const sym = row.find(s => s !=="⭐") || "⭐";
+      let n =0;
+      while (n < 5 && (row[n] === sym || row[n] === "⭐")) n++;
+      let ns =0;
+      while (ns < 5 && row[ns] === "⭐") ns++;
+      const lineWin = Math.max(pays[sym]?.[n] || 0, pays["⭐"][ns] || 0);
+      if (lineWin > 0) {
     for (let i = 0; i < n; i++) {
       document.getElementById(`cell-${cells[i][0]}-${cells[i][1]}`).classList.add("win");
       }
@@ -184,7 +190,7 @@ document.getElementById("reels").innerHTML = rows.map(row =>
 
 
     
-        win = win * bet;
+        win = win * bet * (wasFree ? 2:1);
         balance += win;
 
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";

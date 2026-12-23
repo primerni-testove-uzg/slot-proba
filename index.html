@@ -26,6 +26,17 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 </select>    
 </p>   
 <button id="spin">Завърти</button>
+<button onclick="togglePay()">Печалби</button>
+<div id="paytable" style="display:none">
+  <p>🍒🍒🍒 = 10 · 🍒🍒🍒🍒 = 25 · 🍒×5 = 75</p>
+  <p>🍋×3 = 10 · 🍋×4 = 30 · 🍋×5 = 100</p>
+  <p>🔔×3 = 15 · 🔔×4 = 50 · 🔔×5 = 150</p>
+  <p>💎×3 = 25 · 💎×4 = 75 · 💎×5 = 250</p>
+  <p>7️⃣×3 = 35 · 7️⃣×4 = 90 · 7️⃣×5 = 350</p>
+  <p>⭐⭐ = 5 · ⭐×3 = 50 · ⭐×4 = 200 · ⭐×5 = 1000</p>
+  <p>🍀🍀🍀 = 10 безплатни завъртания</p>
+  <p>Печалбите са за залог 1 на линия, 7 линии</p>
+</div>
 <div><p>Безплатни завъртания: <span id = "free">0</span></p></div>
 <div><p id="message"></p></div>
 <script>

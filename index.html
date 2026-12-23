@@ -129,13 +129,14 @@ document.getElementById("spin").onclick = function() {
 
     let count = 0;
     const timer = setInterval(function() {
-        document.getElementById("reels").innerHTML =
-        randomRow().join(" ") +"<br>"+
-        randomRow().join(" ") +"<br>"+
-        randomRow().join(" ");
+        const stopped = Math.floor(count / 4);
+document.getElementById("reels").innerHTML = rows.map(row =>
+  row.map((s, c) => c < stopped ? s :
+    symbols[Math.floor(Math.random() * symbols.length)]).join(" ")
+).join("<br>");
         count++;
-        if (count >= 10) clearInterval(timer);
-    }, 100);
+        if (count >= 24) clearInterval(timer);
+    }, 2500);
 
     
 
@@ -198,8 +199,8 @@ document.getElementById("spin").onclick = function() {
       let n = 1;
       while (n < 5 && row[n] === row[0]) n++;
       win += pays[row[0]]?.[n] || 0;
-          if (n >= 3 || (row[0] === "⭐" && n === 2)) {
-    for (let i = 0; i < n; i++) {
+      if (n >= 3 || (row[0] === "⭐" && n === 2)) {
+      for (let i = 0; i < n; i++) {
       document.getElementById(`cell-${cells[i][0]}-${cells[i][1]}`).classList.add("win");
       }
      }

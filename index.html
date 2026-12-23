@@ -129,13 +129,13 @@ document.getElementById("spin").onclick = function() {
 
     let count = 0;
     const timer = setInterval(function() {
-        const stopped = Math.floor(count / 4);
+        const stopped = Math.floor(count / 2);
 document.getElementById("reels").innerHTML = rows.map(row =>
   row.map((s, c) => c < stopped ? s :
     symbols[Math.floor(Math.random() * symbols.length)]).join(" ")
 ).join("<br>");
         count++;
-        if (count >= 24) clearInterval(timer);
+        if (count >= 12) clearInterval(timer);
     }, 100);
 
     
@@ -188,7 +188,7 @@ document.getElementById("reels").innerHTML = rows.map(row =>
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
         if (win > 0) playWinSound();
     document.getElementById("balance").textContent = balance;
-    }, 2500);
+    }, 1300);
 };
 
 </script>

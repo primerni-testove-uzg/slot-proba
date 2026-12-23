@@ -5,7 +5,10 @@
 <title>Слот машина</title>
 <style>
 body { margin: 0; background:#1e1e2e; color:white; text-align:center; font-family:sans-serif; }
-#reels { font-size: min(15vw, 80px); line-height:1.25; padding:30px; margin:30px; border-radius:20px; }
+#reels { display: flex; justify-content: center; }
+.reel { width: (min18vw,110px); height: min(54vw,330px); overflow: hidden }
+.strip { transition: transform 1s ease-out;}
+.symbol {height: min(18vw,110px); font-size:min(14vw,90px); line-height: min(18vw,110px);}
 button { font-size:20px; padding:10px 24px; margin:4px; border-radius:10px; cursor:pointer; }
 .win { background: gold; border-radius: 10px }
 </style>
@@ -13,9 +16,11 @@ button { font-size:20px; padding:10px 24px; margin:4px; border-radius:10px; curs
 <body>
 <h1>Слот машина</h1>
 <div id="reels">
-<div>🍒 🍋 🍇 💎 🍒 </div>
-<div>🍀 🍋 🍀 💎 🍀 </div>
-<div>🍒 🍋 🍇 💎 🍒 </div>
+<div class "reel"><div class="strip" id="strip0"></div></div>
+<div class "reel"><div class="strip" id="strip1"></div></div>
+<div class "reel"><div class="strip" id="strip2"></div></div>
+<div class "reel"><div class="strip" id="strip3"></div></div>
+<div class "reel"><div class="strip" id="strip4"></div></div>
 </div>
 <div>🏆 Джакпот: <span id="jackpot">500</span></div>
 <p>Баланс:<span id="balance">1000</span></p>

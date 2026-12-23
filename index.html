@@ -37,6 +37,7 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <p>🍀🍀🍀 = 10 безплатни завъртания</p>
 <p>Печалбите са за залог 1 на линия, 7 линии</p>
 </div><label><input type="checkbox" id="auto"> Autoplay</label>
+      <label><input type="checkbox" id="turbo"> Turbo</label>
 <div><p>Безплатни завъртания: <span id = "free">0</span></p></div>
 <div><p id="message"></p></div>
 <script>
@@ -128,6 +129,7 @@ document.getElementById("spin").onclick = function() {
        }
 
     let count = 0;
+    const speed = document.getElementById("turbo").checked ? 40 :100;
     const timer = setInterval(function() {
         const stopped = Math.floor(count / 2);
 document.getElementById("reels").innerHTML = rows.map(row =>
@@ -136,7 +138,7 @@ document.getElementById("reels").innerHTML = rows.map(row =>
 ).join("<br>");
         count++;
         if (count >= 12) clearInterval(timer);
-    }, 100);
+    }, speed);
 
     
 
@@ -190,7 +192,7 @@ document.getElementById("reels").innerHTML = rows.map(row =>
         if (document.getElementById("auto").checked)
           setTimeout(() => document.getElementById("spin").click(), 500);
     document.getElementById("balance").textContent = balance;
-    }, 1300);
+    }, speed * 13);
 };
 
 </script>

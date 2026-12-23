@@ -34,9 +34,10 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <p>💎×3 = 25 · 💎×4 = 75 · 💎×5 = 250</p>
 <p>7️⃣×3 = 35 · 7️⃣×4 = 90 · 7️⃣×5 = 350</p>
 <p>⭐⭐ = 5 · ⭐×3 = 50 · ⭐×4 = 200 · ⭐×5 = 1000</p>
+<label><input type="checkbox" id="auto"> Autoplay</label>
 <p>🍀🍀🍀 = 10 безплатни завъртания</p>
 <p>Печалбите са за залог 1 на линия, 7 линии</p>
-</div>
+</div><label><input type="checkbox" id="auto"> Autoplay</label>
 <div><p>Безплатни завъртания: <span id = "free">0</span></p></div>
 <div><p id="message"></p></div>
 <script>
@@ -187,6 +188,8 @@ document.getElementById("reels").innerHTML = rows.map(row =>
 
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
         if (win > 0) playWinSound();
+        if (document.getElementById("auto").checked)
+          setTimeout(() => document.getElementById("spin").click(), 500);
     document.getElementById("balance").textContent = balance;
     }, 1300);
 };

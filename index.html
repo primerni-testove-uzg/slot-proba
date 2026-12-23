@@ -48,6 +48,8 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <script>
 
 
+
+
 const symbols = ["🍒","🍒","🍒","🍒","🍒","🍒",
                  "🍋","🍋","🍋","🍋","🍋",
                  "🔔","🔔","🔔","🔔",
@@ -76,6 +78,26 @@ function togglePay() {
   w.document.close();
 }
 
+function gamble(color) {
+  const card = Math.random() <0.5 ?"red":"black";
+  balance -= lastWin;
+  if (card === color) {
+    lastWin *=2;
+    balance += lastWin;
+    document.getElementById("message").textContent = "Позна! Печалба: +" + lastWin;
+  } else {
+    lastWin=0;
+    document.getElementById("message").textContent = "Грешка! Печалбата изгоря.";
+    document.getElementById("gamble").style.display= "none";
+  }
+  document.getElementById("balance").textContent = balance;
+
+}
+
+function collect() {
+  lastWin=0;
+  document.getElementById("gamble").style.display= "none";
+}
 
 function randomRow() {
     const row = [];
@@ -200,9 +222,12 @@ document.getElementById("reels").innerHTML = rows.map(row =>
         win = win * bet * (wasFree ? 2:1);
         balance += win;
 
+        lastWin = win;
+        document.getElementById("gamble").style.display = win > 0 ? "block" : "none";
+
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
         if (win > 0) playWinSound();
-        if (document.getElementById("auto").checked)
+        if (document.getElementById("auto").checked && win === 0 )
           setTimeout(() => document.getElementById("spin").click(), 500);
     document.getElementById("balance").textContent = balance;
     }, speed * 13);

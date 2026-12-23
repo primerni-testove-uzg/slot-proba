@@ -18,11 +18,11 @@ button { font-size:24px; padding:15px 40px; border-radius:10px; cursor:pointer; 
 <div>🍒 🍋 🍇 💎 🍒 </div>
 </div>
 <p>Баланс:<span id="balance">1000</span></p>
-<p>Залог: 
+<p>Залог на линия: 
 <select id="bet">
-<option>10</option>
-<option>20</option>
-<option>50</option>
+<option>1</option>
+<option>2</option>
+<option>5</option>
 </select>    
 </p>   
 <button id="spin">Завърти</button>
@@ -63,15 +63,15 @@ function playWinSound() {
 } 
 
 document.getElementById("spin").onclick = function() {
-    if (balance < 10) return;
     const bet = Number(document.getElementById("bet").value);
+    const totalBet = bet * 7;
     const paidSpin = freeSpins ===0;
     if (freeSpins > 0) {
         freeSpins--;
         document.getElementById("free").textContent = freeSpins;
     }   else {
-        if (balance < bet) return;
-        balance -= bet;
+        if (balance < totalBet) return;
+        balance -= totalBet;
     }
 
         let count = 0;
@@ -144,7 +144,16 @@ document.getElementById("spin").onclick = function() {
       const row = cells.map(([r, c]) => rows[r][c]);
       let n = 1;
       while (n < 5 && row[n] === row[0]) n++;
-      win += pays[row[0]]?.[n] || 0;
+      if  (row[0] === "⭐") {
+      if (n === 5) win += 1000;
+      else if (n === 4) win += 150; 
+      else if (n === 3) win+=50;
+      else if (n === 2) win += 30;
+      } else { 
+      if (n === 5) win += 500;
+      else if (n === 4) win += 100;
+      else if (n === 3) win +=30; 
+        }
           if (n >= 3 || (row[0] === "⭐" && n === 2)) {
     for (let i = 0; i < n; i++) {
       document.getElementById(`cell-${cells[i][0]}-${cells[i][1]}`).classList.add("win");
@@ -154,7 +163,7 @@ document.getElementById("spin").onclick = function() {
 
 
     
-        win = win * bet/ 10;
+        win = win * bet;
         balance += win;
 
         document.getElementById("message").textContent = win ? "Печалба: +" + win : "";

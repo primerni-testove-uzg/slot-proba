@@ -103,7 +103,31 @@ document.getElementById("spin").onclick = function() {
         balance -= totalBet;
     }
 
-        let count = 0;
+    const rows=[randomRow(), randomRow(),randomRow()];
+        for (const row of rows) {
+      for (const col of [1,3]) {
+        while (row[col] === "🍀") {
+          row[col] = symbols[Math.floor(Math.random()*symbols.length)];  
+        }
+      }  
+    }   
+
+       for (const col of [0,2,4]) {
+         let seen = false;
+         for (const row of rows) {
+           if (row[col] === "🍀") {
+             if (seen) {
+               while (row[col] === "🍀") {
+                 row[col] = symbols[Math.floor(Math.random() * symbols.length)];
+               }
+             } else {
+               seen = true; 
+             }
+           }
+         }
+       }
+
+    let count = 0;
     const timer = setInterval(function() {
         document.getElementById("reels").innerHTML =
         randomRow().join(" ") +"<br>"+

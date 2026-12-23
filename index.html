@@ -144,14 +144,7 @@ document.getElementById("spin").onclick = function() {
       const row = cells.map(([r, c]) => rows[r][c]);
       let n = 1;
       while (n < 5 && row[n] === row[0]) n++;
-      const pays = {
-  "🍒": {3:10, 4:25, 5:75},
-  "🍋": {3:10, 4:30, 5:100},
-  "🔔": {3:15, 4:50, 5:150},
-  "💎": {3:25, 4:75, 5:250},
-  "7️⃣": {3:35, 4:90, 5:350},
-  "⭐": {2:5, 3:50, 4:200, 5:1000}
-};
+      win += pays[row[0]]?.[n] || 0;
           if (n >= 3 || (row[0] === "⭐" && n === 2)) {
     for (let i = 0; i < n; i++) {
       document.getElementById(`cell-${cells[i][0]}-${cells[i][1]}`).classList.add("win");

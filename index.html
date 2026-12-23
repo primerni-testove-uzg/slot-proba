@@ -222,12 +222,22 @@ document.getElementById("reels").innerHTML = rows.map(row =>
 
     
         win = win * bet * (wasFree ? 2:1);
+        let jackpotWon = 0
+        if (!wasFree) {
+          jackpot++;
+          if (Math.random() < 0.001) {
+            jackpotWon = jackpot;
+            win += jackpot;
+            jackpot = 500;
+          }
+          document.getElementById("jackpot").textContent = jackpot;
+        }
         balance += win;
 
         lastWin = win;
         document.getElementById("gamble").style.display = win > 0 ? "block" : "none";
 
-        document.getElementById("message").textContent = win ? "Печалба: +" + win : "";
+        document.getElementById("message").textContent = jackpotWon ? "🏆 Джакпот +" + jackpotWon + "!Общо: +" + win:win ?"Печалба: +"+win : "";
         if (win > 0) playWinSound();
         if (document.getElementById("auto").checked && win === 0 )
           setTimeout(() => document.getElementById("spin").click(), 500);

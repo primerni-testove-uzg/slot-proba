@@ -52,6 +52,14 @@ const symbols = ["🍒","🍒","🍒","🍒","🍒","🍒",
 let balance = 1000;
 let freeSpins = 0;
 
+function togglePay() {
+  const w = window.open("", "_blank", "width=400,height=500");
+  w.document.write("<h2>Печалби</h2>");
+  w.document.write(document.getElementById("paytable").innerHTML);
+  w.document.close();
+}
+
+
 function randomRow() {
     const row = [];
     for (let i = 0; i < 5; i ++) {

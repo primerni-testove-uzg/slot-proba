@@ -181,6 +181,7 @@ document.getElementById("reels").innerHTML = rows.map(row =>
       let ns =0;
       while (ns < 5 && row[ns] === "⭐") ns++;
       const lineWin = Math.max(pays[sym]?.[n] || 0, pays["⭐"][ns] || 0);
+      win += lineWin;
       if (lineWin > 0) {
     for (let i = 0; i < n; i++) {
       document.getElementById(`cell-${cells[i][0]}-${cells[i][1]}`).classList.add("win");
